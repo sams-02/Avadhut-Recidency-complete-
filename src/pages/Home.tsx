@@ -43,7 +43,7 @@ export function Home() {
               Avadhut Residency & Bhakta Niwas
             </h1>
             <h4 className="text-surface/90 mb-8 font-medium max-w-2xl">
-              Comfortable, clean, and peaceful — 1 km from Swami Samarth Mandir
+              Comfortable, clean, and peaceful — 1km from Swami Samarth Mandir
             </h4>
             <div className="inline-flex items-center gap-3 bg-surface/10 backdrop-blur-md px-5 py-2.5 rounded-full mb-10 border border-surface/20">
               <Star className="w-5 h-5 text-accent-primary fill-accent-primary" />
