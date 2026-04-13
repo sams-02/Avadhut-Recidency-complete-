@@ -125,8 +125,8 @@ export function Footer() {
               >
                 <MapPin className="w-5 h-5 text-accent-primary flex-shrink-0 mt-1" />
                 <p className="leading-relaxed">
-                  Maindargi Road, Near Shri Swami Samarth Samadhi Math,
-                  Akkalkot, Maharashtra 413216
+                  Maindargi Road, Near Sri Swami Samarth Vatavruksha Mandir,
+                  Akkalkot, Solapur, Maharashtra 413216
                 </p>
               </a>
               <a

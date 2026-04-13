@@ -1,4 +1,10 @@
-import { Phone, CheckCircle2, AlertCircle, Clock, ShieldAlert } from "lucide-react";
+import {
+  Phone,
+  CheckCircle2,
+  AlertCircle,
+  Clock,
+  ShieldAlert,
+} from "lucide-react";
 import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ImageReveal } from "../components/ImageReveal";
 import { ScrollReveal } from "../components/ScrollReveal";
@@ -9,30 +15,60 @@ export function Rooms() {
       id: 1,
       name: "AC Double Room",
       image: "https://picsum.photos/seed/room1/1200/800",
-      features: ["Max Occupancy: 3 Adults", "Air Conditioning", "Attached Bathroom", "Clean Linens & Towels", "Daily Housekeeping"],
-      description: "Perfect for couples or small families seeking a comfortable and cool environment after a long day of darshan."
+      features: [
+        "Max Occupancy: 3 Adults",
+        "Air Conditioning",
+        "Attached Bathroom",
+        "Clean Linens & Towels",
+        "Daily Housekeeping",
+      ],
+      description:
+        "Perfect for married couples or small families seeking a comfortable and cool environment after a long day of darshan.",
     },
     {
       id: 2,
       name: "Non-AC Room",
       image: "https://picsum.photos/seed/room2/1200/800",
-      features: ["Max Occupancy: 3 Adults", "Excellent Ventilation", "Attached Bathroom", "Clean Linens & Towels", "Daily Housekeeping"],
-      description: "Budget-friendly comfort with excellent ventilation and all basic amenities for a peaceful stay."
+      features: [
+        "Max Occupancy: 3 Adults",
+        "Attached Bathroom",
+        "Clean Linens & Towels",
+        "Daily Housekeeping",
+      ],
+      description:
+        "Budget-friendly comfort with excellent ventilation and all basic amenities for a peaceful stay.",
     },
     {
       id: 3,
       name: "1 BHK AC Unit",
       image: "https://picsum.photos/seed/room4/1200/800",
-      features: ["Max Occupancy: 7 Adults", "Air Conditioning", "Spacious Living Area", "Attached Bathroom", "Clean Linens & Towels", "Daily Housekeeping"],
-      description: "Premium spacious setup with air conditioning for larger families or groups traveling together, offering privacy and room to relax."
+      features: [
+        "Max Occupancy: 7 Adults",
+        "Air Conditioning",
+        "Excellent Ventilation",
+        "Spacious Living Area",
+        "Attached Bathroom",
+        "Clean Linens & Towels",
+        "Daily Housekeeping",
+      ],
+      description:
+        "Premium spacious setup with air conditioning for larger families or groups traveling together, offering privacy and room to relax.",
     },
     {
       id: 4,
       name: "1 BHK Non-AC Unit",
       image: "https://picsum.photos/seed/room3/1200/800",
-      features: ["Max Occupancy: 7 Adults", "Spacious Living Area", "Attached Bathroom", "Clean Linens & Towels", "Daily Housekeeping"],
-      description: "Spacious setup for larger families or groups traveling together, offering privacy and room to relax."
-    }
+      features: [
+        "Max Occupancy: 7 Adults",
+        "Spacious Living Area",
+        "Excellent Ventilation",
+        "Attached Bathroom",
+        "Clean Linens & Towels",
+        "Daily Housekeeping",
+      ],
+      description:
+        "Spacious setup for larger families or groups traveling together, offering privacy and room to relax.",
+    },
   ];
 
   return (
@@ -59,9 +95,12 @@ export function Rooms() {
       {/* Tariff Transparency */}
       <section className="py-16 bg-bg-secondary border-b border-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h4 className="text-accent-primary mb-4">Honest Pricing. No Hidden Charges.</h4>
+          <h4 className="text-accent-primary mb-4">
+            Honest Pricing. No Hidden Charges.
+          </h4>
           <p className="text-text-secondary text-lg">
-            All prices include daily housekeeping, power backup, and parking. Payment accepted via UPI or cash.
+            All prices include daily housekeeping, power backup, and parking.
+            Payment accepted via UPI or cash.
           </p>
         </div>
       </section>
@@ -71,20 +110,32 @@ export function Rooms() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
           {rooms.map((room, index) => (
             <div key={room.id}>
-              <ScrollReveal className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-16 items-center group/room`}>
+              <ScrollReveal
+                className={`flex flex-col ${index % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-16 items-center group/room`}
+              >
                 <div className="w-full lg:w-1/2">
                   <ImageReveal className="rounded-2xl border border-border">
-                    <img src={room.image} alt={room.name} className="w-full h-[450px] object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/room:scale-105" referrerPolicy="no-referrer" />
+                    <img
+                      src={room.image}
+                      alt={room.name}
+                      className="w-full h-[450px] object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/room:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
                   </ImageReveal>
                 </div>
                 <div className="w-full lg:w-1/2 space-y-8">
                   <h2 className="text-5xl">{room.name}</h2>
-                  <p className="text-text-secondary text-lg leading-relaxed">{room.description}</p>
-                  
+                  <p className="text-text-secondary text-lg leading-relaxed">
+                    {room.description}
+                  </p>
+
                   <div className="bg-surface p-8 rounded-xl border border-border">
                     <ul className="space-y-4 mb-8">
                       {room.features.map((feature, i) => (
-                        <li key={i} className="flex items-center gap-4 text-text-primary">
+                        <li
+                          key={i}
+                          className="flex items-center gap-4 text-text-primary"
+                        >
                           <CheckCircle2 className="w-5 h-5 text-accent-primary flex-shrink-0" />
                           <span className="text-lg">{feature}</span>
                         </li>
@@ -92,10 +143,18 @@ export function Rooms() {
                     </ul>
                     <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row sm:items-center justify-end gap-8">
                       <div className="flex gap-4">
-                        <a href="tel:9418589888" className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium hover-spring flex items-center gap-2 group/btn">
+                        <a
+                          href="tel:9418589888"
+                          className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium hover-spring flex items-center gap-2 group/btn"
+                        >
                           <Phone className="w-4 h-4" /> Call
                         </a>
-                        <a href="https://wa.me/919418589888" target="_blank" rel="noopener noreferrer" className="bg-surface border border-border text-text-primary px-8 py-4 rounded-lg font-medium hover:border-[#25D366] hover:text-[#25D366] transition-colors duration-300 flex items-center gap-2">
+                        <a
+                          href="https://wa.me/919418589888"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-surface border border-border text-text-primary px-8 py-4 rounded-lg font-medium hover:border-[#25D366] hover:text-[#25D366] transition-colors duration-300 flex items-center gap-2"
+                        >
                           <WhatsAppIcon className="w-4 h-4" /> WhatsApp
                         </a>
                       </div>
@@ -113,9 +172,12 @@ export function Rooms() {
         <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="mb-4">House Rules & Policies</h2>
-            <p className="text-text-secondary text-lg">Please review our guidelines to ensure a peaceful stay for all devotees.</p>
+            <p className="text-text-secondary text-lg">
+              Please review our guidelines to ensure a peaceful stay for all
+              devotees.
+            </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-surface p-8 rounded-xl border border-border">
               <div className="flex items-center gap-4 mb-6">
@@ -127,15 +189,21 @@ export function Rooms() {
               <ul className="space-y-4 text-text-secondary">
                 <li className="flex justify-between border-b border-border/50 pb-2">
                   <span>Check-in Time</span>
-                  <span className="font-medium text-text-primary">12:00 PM</span>
+                  <span className="font-medium text-text-primary">
+                    12:00 PM
+                  </span>
                 </li>
                 <li className="flex justify-between border-b border-border/50 pb-2">
                   <span>Check-out Time</span>
-                  <span className="font-medium text-text-primary">10:00 AM</span>
+                  <span className="font-medium text-text-primary">
+                    10:00 AM
+                  </span>
                 </li>
                 <li className="flex justify-between pb-2">
                   <span>Reception Hours</span>
-                  <span className="font-medium text-text-primary">24 Hours</span>
+                  <span className="font-medium text-text-primary">
+                    24 Hours
+                  </span>
                 </li>
               </ul>
             </div>
@@ -150,23 +218,39 @@ export function Rooms() {
               <ul className="space-y-4 text-text-secondary">
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
-                  <span><strong>Strictly Vegetarian:</strong> Consumption of non-vegetarian food is prohibited on the premises.</span>
+                  <span>
+                    <strong>Strictly Vegetarian:</strong> Consumption of
+                    non-vegetarian food is prohibited on the premises.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
-                  <span><strong>No Alcohol/Smoking:</strong> Alcohol and smoking are strictly prohibited.</span>
+                  <span>
+                    <strong>No Alcohol/Smoking:</strong> Alcohol and smoking are
+                    strictly prohibited.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
-                  <span><strong>Valid ID Required:</strong> Government-approved ID (Aadhar/Voter ID/Passport) is mandatory for all guests at check-in.</span>
+                  <span>
+                    <strong>Valid ID Required:</strong> Government-approved ID
+                    (Aadhar/Voter ID/Passport) is mandatory for all guests at
+                    check-in.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
-                  <span><strong>Couples Policy:</strong> No unmarried couples allowed.</span>
+                  <span>
+                    <strong>Couples Policy:</strong> No unmarried couples
+                    allowed.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
-                  <span><strong>Cancellation Policy:</strong> Cancellations made 24 hours before check-in are fully refundable.</span>
+                  <span>
+                    <strong>Cancellation Policy:</strong> Cancellations made 24
+                    hours before check-in are fully refundable.
+                  </span>
                 </li>
               </ul>
             </div>
