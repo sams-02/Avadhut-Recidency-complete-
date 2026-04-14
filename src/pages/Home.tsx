@@ -40,7 +40,7 @@ export function Home() {
               Akkalkot · Swami Samarth Devotee Stay
             </h6>
             <h1 className="text-surface mb-6">
-              Avadhut Residency & Bhakta Niwas
+              Avadhut Residency  Bhakta Niwas
             </h1>
             <h4 className="text-surface/90 mb-8 font-medium max-w-2xl">
               Comfortable, clean, and peaceful — 1km from Swami Samarth Mandir
