@@ -51,6 +51,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  to="/gallery"
+                  className="hover:text-accent-primary transition-colors"
+                >
+                  Gallery
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/amenities"
                   className="hover:text-accent-primary transition-colors"
                 >

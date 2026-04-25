@@ -4,6 +4,7 @@ import {
   AlertCircle,
   Clock,
   ShieldAlert,
+  Users,
 } from "lucide-react";
 import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ImageReveal } from "../components/ImageReveal";
@@ -13,8 +14,8 @@ export function Rooms() {
   const rooms = [
     {
       id: 1,
-      name: "AC Double Room",
-      image: "https://picsum.photos/seed/room1/1200/800",
+      name: "AC Room",
+      image: "/images/IMG_0488.JPG",
       features: [
         "Max Occupancy: 3 Adults",
         "Air Conditioning",
@@ -24,11 +25,12 @@ export function Rooms() {
       ],
       description:
         "Perfect for married couples or small families seeking a comfortable and cool environment after a long day of darshan.",
+      badge: null,
     },
     {
       id: 2,
       name: "Non-AC Room",
-      image: "https://picsum.photos/seed/room2/1200/800",
+      image: "/images/IMG_0529.JPG",
       features: [
         "Max Occupancy: 3 Adults",
         "Attached Bathroom",
@@ -37,11 +39,12 @@ export function Rooms() {
       ],
       description:
         "Budget-friendly comfort with excellent ventilation and all basic amenities for a peaceful stay.",
+      badge: null,
     },
     {
       id: 3,
-      name: "1 BHK AC Unit",
-      image: "https://picsum.photos/seed/room4/1200/800",
+      name: "1 BHK AC Flat",
+      image: "/images/IMG_0517.JPG",
       features: [
         "Max Occupancy: 7 Adults",
         "Air Conditioning",
@@ -53,11 +56,12 @@ export function Rooms() {
       ],
       description:
         "Premium spacious setup with air conditioning for larger families or groups traveling together, offering privacy and room to relax.",
+      badge: null,
     },
     {
       id: 4,
-      name: "1 BHK Non-AC Unit",
-      image: "https://picsum.photos/seed/room3/1200/800",
+      name: "1 BHK Non-AC Flat",
+      image: "/images/IMG_0505.JPG",
       features: [
         "Max Occupancy: 7 Adults",
         "Spacious Living Area",
@@ -68,6 +72,23 @@ export function Rooms() {
       ],
       description:
         "Spacious setup for larger families or groups traveling together, offering privacy and room to relax.",
+      badge: null,
+    },
+    {
+      id: 5,
+      name: "Hall",
+      image: "/images/IMG_0523.JPG",
+      features: [
+        "Max Occupancy: 25 Adults",
+        "Spacious Living Area",
+        "Excellent Ventilation",
+        "Attached Bathroom",
+        "Clean Linens & Towels",
+        "Daily Housekeeping",
+      ],
+      description:
+        "Ideal for large groups of 15+ people — perfect for family gatherings, spiritual group stays, or community events. The expansive hall provides ample space for everyone to stay together comfortably under one roof.",
+      badge: "Best for groups of 15+ people",
     },
   ];
 
@@ -77,10 +98,9 @@ export function Rooms() {
       <section className="relative h-[50vh] flex items-center justify-center text-center">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://picsum.photos/seed/roomhero/1920/1080?blur=2"
+            src="/images/IMG_0521.JPG"
             alt="Rooms at Avadhut Residency"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-text-primary/40 to-text-primary/90"></div>
         </div>
@@ -113,15 +133,20 @@ export function Rooms() {
               <ScrollReveal
                 className={`flex flex-col ${index % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-16 items-center group/room`}
               >
-                <div className="w-full lg:w-1/2">
+                <div className="w-full lg:w-1/2 relative">
                   <ImageReveal className="rounded-2xl border border-border">
                     <img
                       src={room.image}
                       alt={room.name}
                       className="w-full h-[450px] object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/room:scale-105"
-                      referrerPolicy="no-referrer"
                     />
                   </ImageReveal>
+                  {room.badge && (
+                    <div className="absolute top-4 left-4 z-10 bg-accent-primary text-surface px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 shadow-cta">
+                      <Users className="w-4 h-4" />
+                      {room.badge}
+                    </div>
+                  )}
                 </div>
                 <div className="w-full lg:w-1/2 space-y-8">
                   <h2 className="text-5xl">{room.name}</h2>

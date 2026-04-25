@@ -44,7 +44,7 @@ export function Amenities() {
     },
     {
       icon: <Coffee className="w-8 h-8" />,
-      title: "Room Service",
+      title: "Restaurant",
       desc: "Food & beverages are available on inhouse restaurant.",
     },
     {
