@@ -7,7 +7,7 @@ export function ImageReveal({ children, className = "" }: { children: ReactNode,
       <motion.div
         initial={{ clipPath: "inset(100% 0 0 0)" }}
         whileInView={{ clipPath: "inset(0 0 0 0)" }}
-        viewport={{ once: true, margin: "-10%" }}
+        viewport={{ once: true, margin: "100px" }}
         transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
         className="w-full h-full"
       >

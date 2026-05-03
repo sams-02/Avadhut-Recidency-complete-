@@ -40,7 +40,7 @@ export function About() {
 
           <div className="pt-8 border-t border-border/50 mt-8 flex justify-center">
             <a
-              href="tel:08488098391"
+              href="tel:9418589888"
               className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium shadow-cta hover-spring inline-flex items-center gap-3 text-lg group"
             >
               Book Your Stay{" "}

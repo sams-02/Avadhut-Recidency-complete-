@@ -110,7 +110,7 @@ export function Navbar() {
                 </Link>
               ))}
               <a
-                href="tel:08488098391"
+                href="tel:9418589888"
                 className="mt-8 bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium shadow-cta w-full text-center text-lg flex justify-center items-center gap-2 group"
               >
                 Book Now

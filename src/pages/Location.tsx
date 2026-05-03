@@ -117,7 +117,7 @@ export function Location() {
               <p className="text-text-secondary mb-10 flex-grow text-lg leading-relaxed">
                 The primary pilgrimage destination in Akkalkot, where the Shri Swami Samarth Samadhi is located.
               </p>
-              <a href="#" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
+              <a href="https://maps.app.goo.gl/tQxBgyGMu9mGH2Zi7" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
                 View on Maps <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
               </a>
             </div>
@@ -133,7 +133,7 @@ export function Location() {
               <p className="text-text-secondary mb-10 flex-grow text-lg leading-relaxed">
                 The sacred banyan tree where Swami Samarth used to meditate and bless devotees.
               </p>
-              <a href="#" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
+              <a href="https://maps.app.goo.gl/QtZQHPsqJTckUhDF7" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
                 View on Maps <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
               </a>
             </div>

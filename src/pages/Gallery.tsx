@@ -4,31 +4,33 @@ import { motion, AnimatePresence } from "motion/react";
 import { ScrollReveal } from "../components/ScrollReveal";
 
 const galleryImages = [
-  { src: "/images/IMG_0428.JPG", alt: "Avadhut Residency - Property View" },
-  { src: "/images/IMG_0431.JPG", alt: "Avadhut Residency - AC Room" },
-  { src: "/images/IMG_0437.JPG", alt: "Avadhut Residency - Room Interior" },
-  { src: "/images/IMG_0438.JPG", alt: "Avadhut Residency - Room Setup" },
-  { src: "/images/IMG_0441.JPG", alt: "Avadhut Residency - 1BHK Flat" },
-  { src: "/images/IMG_0442.JPG", alt: "Avadhut Residency - Living Area" },
-  { src: "/images/IMG_0447.JPG", alt: "Avadhut Residency - Non-AC Room" },
-  { src: "/images/IMG_0449.JPG", alt: "Avadhut Residency - Interior" },
-  { src: "/images/IMG_0451.JPG", alt: "Avadhut Residency - Amenities" },
-  { src: "/images/IMG_0453.JPG", alt: "Avadhut Residency - Facility" },
-  { src: "/images/IMG_0459.JPG", alt: "Avadhut Residency - Entrance" },
-  { src: "/images/IMG_0478.jpg", alt: "Avadhut Residency - Exterior" },
-  { src: "/images/IMG_0494.JPG", alt: "Avadhut Residency - Building" },
-  { src: "/images/IMG_0500.JPG", alt: "Avadhut Residency - Lobby" },
-  { src: "/images/IMG_0505.JPG", alt: "Avadhut Residency - Corridor" },
-  { src: "/images/IMG_0509.JPG", alt: "Avadhut Residency - Common Area" },
-  { src: "/images/IMG_0511.JPG", alt: "Avadhut Residency - Room View" },
-  { src: "/images/IMG_0512.JPG", alt: "Avadhut Residency - Bathroom" },
-  { src: "/images/IMG_0517.JPG", alt: "Avadhut Residency - Parking" },
-  { src: "/images/IMG_0518.JPG", alt: "Avadhut Residency - Surroundings" },
-  { src: "/images/IMG_0521.JPG", alt: "Avadhut Residency - Hall" },
-  { src: "/images/IMG_0523.JPG", alt: "Avadhut Residency - Hall Interior" },
-  { src: "/images/IMG_0525.jpg", alt: "Avadhut Residency - Overview" },
-  { src: "/images/IMG_0528.JPG", alt: "Avadhut Residency - Front View" },
-  { src: "/images/IMG_0529.JPG", alt: "Avadhut Residency - Night View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791388/outsideview_gokwd7.jpg", alt: "Avadhut Residency - Outside View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791127/IMG_0459_vm8m2f.jpg", alt: "Avadhut Residency - Entrance" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791352/IMG_0494_vnxwzi.jpg", alt: "Avadhut Residency - Building" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791116/IMG_0428_cdufpr.jpg", alt: "Avadhut Residency - Property View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791154/IMG_0431_bjq9xj.jpg", alt: "Avadhut Residency - AC Room" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791071/IMG_0437_xda1tr.jpg", alt: "Avadhut Residency - Room Interior" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791088/IMG_0438_drcxgb.jpg", alt: "Avadhut Residency - Room Setup" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791093/IMG_0441_odfwsl.jpg", alt: "Avadhut Residency - 1BHK Flat" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791104/IMG_0442_n1pcrx.jpg", alt: "Avadhut Residency - Living Area" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791153/IMG_0447_xvgefe.jpg", alt: "Avadhut Residency - Non-AC Room" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791142/IMG_0449_qn0qdf.jpg", alt: "Avadhut Residency - Interior" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791160/IMG_0451_qcgt6z.jpg", alt: "Avadhut Residency - Amenities" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791115/IMG_0453_xjppr6.jpg", alt: "Avadhut Residency - Facility" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791140/IMG_0478_xeepkz.jpg", alt: "Avadhut Residency - Exterior" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791159/IMG_0500_k2lazy.jpg", alt: "Avadhut Residency - Lobby" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg", alt: "Avadhut Residency - Corridor" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791276/IMG_0509_e4u5iq.jpg", alt: "Avadhut Residency - Common Area" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791317/IMG_0511_gwh137.jpg", alt: "Avadhut Residency - Room View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791260/IMG_0512_ns3w3p.jpg", alt: "Avadhut Residency - Bathroom" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg", alt: "Avadhut Residency - Parking" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg", alt: "Avadhut Residency - Surroundings" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791373/IMG_0521_czvtvv.jpg", alt: "Avadhut Residency - Hall" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791409/IMG_0523_iovmca.jpg", alt: "Avadhut Residency - Hall Interior" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791413/IMG_0525_tenr1c.jpg", alt: "Avadhut Residency - Overview" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791471/IMG_0528_vf33gd.jpg", alt: "Avadhut Residency - Front View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg", alt: "Avadhut Residency - Night View" },
+  { src: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791370/menu_k6ntsv.jpg", alt: "Avadhut Residency - Menu" },
 ];
 
 // Masonry-style height assignments for visual variety
@@ -108,7 +110,7 @@ export function Gallery() {
       <section className="relative h-[50vh] flex items-center justify-center text-center">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/IMG_0529.JPG"
+            src="https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg"
             alt="Avadhut Residency Gallery"
             className="w-full h-full object-cover"
           />

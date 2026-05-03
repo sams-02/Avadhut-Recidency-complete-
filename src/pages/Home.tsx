@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import {
   MapPin,
@@ -14,6 +15,7 @@ import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { ImageReveal } from "../components/ImageReveal";
 import { FAQAccordion } from "../components/FAQAccordion";
+import { TestimonialCarousel } from "../components/TestimonialCarousel";
 
 const reviews = [
   {
@@ -28,7 +30,7 @@ const reviews = [
     initial: "S",
     rating: 5,
     review:
-      "Avdhut Residency in Akkalkot is an excellent choice for devotees visiting Shri Swami Samarth Mandir. The rooms are clean, comfortable, and well-maintained, providing a peaceful atmosphere for rest and reflection. The staff is friendly and attentive, ensuring a pleasant stay. What truly stands out is their satvik food—fresh, hygienic, and prepared with care, adding to the spiritual experience. The residency's proximity to the temple makes it incredibly convenient for frequent visits. Overall, Avdhut Residency offers a perfect blend of comfort and devotion, making it a highly recommended place to stay for anyone visiting Akkalkot.",
+      "Excellent choice for devotees! Clean rooms, peaceful atmosphere, and friendly staff. Their satvik food is fresh and prepared with care. Its proximity to the temple makes it incredibly convenient. Highly recommended!",
   },
   {
     name: "Sagarika Raul",
@@ -42,25 +44,25 @@ const reviews = [
 const roomPreviews = [
   {
     name: "AC Room",
-    image: "/images/IMG_0488.JPG",
+    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg",
     description:
       "Perfect for couples or small families. Attached bathroom, clean linens.",
   },
   {
     name: "Non-AC Room",
-    image: "/images/IMG_0529.JPG",
+    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg",
     description:
       "Budget-friendly comfort with excellent ventilation and all basic amenities.",
   },
   {
     name: "1 BHK AC Flat",
-    image: "/images/IMG_0517.JPG",
+    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg",
     description:
       "Premium spacious setup with air conditioning for larger families or groups traveling together.",
   },
   {
     name: "1 BHK Non-AC Flat",
-    image: "/images/IMG_0505.JPG",
+    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg",
     description:
       "Spacious setup for larger families or groups traveling together.",
   },
@@ -267,9 +269,9 @@ export function Home() {
       </section>
 
       {/* SECTION 5: REAL GOOGLE REVIEWS */}
-      <section className="py-24 md:py-32 bg-bg-secondary bg-noise border-y border-border/50">
-        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
+      <section className="py-24 md:py-32 bg-bg-secondary bg-noise border-y border-border/50 overflow-hidden">
+        <ScrollReveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
             <h2 className="mb-6">What Devotees Say</h2>
             <div className="inline-flex items-center gap-3 bg-surface px-6 py-3 rounded-full border border-border">
               <Star className="w-5 h-5 text-accent-primary fill-accent-primary" />
@@ -279,51 +281,8 @@ export function Home() {
             </div>
           </div>
 
-          <div className="flex overflow-x-auto pb-8 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 gap-8 snap-x">
-            {reviews.map((review) => (
-              <div
-                key={review.name}
-                className="bg-surface p-10 rounded-xl border border-border min-w-[320px] snap-center flex flex-col transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:scale-[1.02] hover:border-accent-primary/30 hover:shadow-soft"
-              >
-                {/* Google badge */}
-                <div className="flex items-center gap-2 mb-6">
-                  <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
-                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
-                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-                  </svg>
-                  <span className="text-xs font-medium text-text-secondary tracking-wide uppercase">
-                    Google Review
-                  </span>
-                </div>
-
-                {/* Reviewer info */}
-                <div className="flex items-center gap-5 mb-6">
-                  <div className="w-14 h-14 bg-accent-primary/10 rounded-full flex items-center justify-center text-accent-primary font-serif text-2xl font-bold">
-                    {review.initial}
-                  </div>
-                  <div>
-                    <h6 className="font-bold text-base mb-1">
-                      {review.name}
-                    </h6>
-                    <div className="flex text-accent-primary">
-                      {[...Array(review.rating)].map((_, j) => (
-                        <Star key={j} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quote */}
-                <div className="relative flex-grow">
-                  <Quote className="w-8 h-8 text-accent-primary/15 absolute -top-1 -left-1" />
-                  <p className="text-text-secondary italic leading-relaxed pl-6">
-                    "{review.review}"
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="relative w-full">
+            <TestimonialCarousel reviews={reviews} />
           </div>
         </ScrollReveal>
       </section>

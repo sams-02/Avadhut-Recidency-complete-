@@ -26,6 +26,18 @@
   .hover-spring:hover {
     transform: translateY(-2px);
   }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent-primary);
+    border-radius: 10px;
+    opacity: 0.5;
+  }
 }
 
 @layer base {

@@ -15,7 +15,7 @@ export function Rooms() {
     {
       id: 1,
       name: "AC Room",
-      image: "/images/IMG_0488.JPG",
+      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg",
       features: [
         "Max Occupancy: 3 Adults",
         "Air Conditioning",
@@ -30,7 +30,7 @@ export function Rooms() {
     {
       id: 2,
       name: "Non-AC Room",
-      image: "/images/IMG_0529.JPG",
+      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg",
       features: [
         "Max Occupancy: 3 Adults",
         "Attached Bathroom",
@@ -44,7 +44,7 @@ export function Rooms() {
     {
       id: 3,
       name: "1 BHK AC Flat",
-      image: "/images/IMG_0517.JPG",
+      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg",
       features: [
         "Max Occupancy: 7 Adults",
         "Air Conditioning",
@@ -61,7 +61,7 @@ export function Rooms() {
     {
       id: 4,
       name: "1 BHK Non-AC Flat",
-      image: "/images/IMG_0505.JPG",
+      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg",
       features: [
         "Max Occupancy: 7 Adults",
         "Spacious Living Area",
@@ -77,7 +77,7 @@ export function Rooms() {
     {
       id: 5,
       name: "Hall",
-      image: "/images/IMG_0523.JPG",
+      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791409/IMG_0523_iovmca.jpg",
       features: [
         "Max Occupancy: 25 Adults",
         "Spacious Living Area",
@@ -98,7 +98,7 @@ export function Rooms() {
       <section className="relative h-[50vh] flex items-center justify-center text-center">
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/IMG_0521.JPG"
+            src="https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791373/IMG_0521_czvtvv.jpg"
             alt="Rooms at Avadhut Residency"
             className="w-full h-full object-cover"
           />
