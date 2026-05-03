@@ -1,8 +1,72 @@
 import { Phone, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { useState, ChangeEvent, FormEvent } from "react";
 
 export function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    checkin: "",
+    checkout: "",
+    message: ""
+  });
+  const [errors, setErrors] = useState<{ phone?: string }>({});
+
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    // Allow only alphabets and spaces
+    if (/^[a-zA-Z\s]*$/.test(value)) {
+      setFormData({ ...formData, name: value });
+    }
+  };
+
+  const handlePhoneChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    // Allow only numbers
+    if (/^\d*$/.test(value)) {
+      setFormData({ ...formData, phone: value });
+      
+      if (value.length > 0) {
+        if (!/^[6-9]/.test(value)) {
+          setErrors({ phone: "Indian numbers must start with 6, 7, 8, or 9." });
+        } else if (value.length !== 10) {
+          setErrors({ phone: "Phone number must be exactly 10 digits." });
+        } else {
+          setErrors({});
+        }
+      } else {
+        setErrors({});
+      }
+    }
+  };
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    
+    // Final validation check
+    if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+      if (formData.phone.length === 0) {
+        setErrors({ phone: "Phone number is required." });
+      } else if (!/^[6-9]/.test(formData.phone)) {
+        setErrors({ phone: "Indian numbers must start with 6, 7, 8, or 9." });
+      } else {
+        setErrors({ phone: "Please enter a valid 10-digit Indian phone number." });
+      }
+      return;
+    }
+
+    const bookingNumber = "919418589888"; // The WhatsApp booking number
+    const text = `*New Inquiry*\n\n*Name:* ${formData.name}\n*Phone:* ${formData.phone}\n*Check-in:* ${formData.checkin}\n*Check-out:* ${formData.checkout}\n*Message:* ${formData.message}`;
+    
+    // Redirect to WhatsApp with pre-filled message
+    window.open(`https://wa.me/${bookingNumber}?text=${encodeURIComponent(text)}`, "_blank");
+  };
+
   return (
     <div className="bg-bg-primary min-h-screen pt-32 pb-20">
       <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,30 +119,31 @@ export function Contact() {
 
           <div className="bg-surface p-8 md:p-12 rounded-2xl border border-border">
             <h3 className="mb-6">Send an Inquiry</h3>
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-text-secondary">Full Name</label>
-                  <input type="text" id="name" className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" placeholder="John Doe" />
+                  <input type="text" id="name" required value={formData.name} onChange={handleNameChange} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="phone" className="text-sm font-medium text-text-secondary">Phone Number</label>
-                  <input type="tel" id="phone" className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" placeholder="+91 00000 00000" />
+                  <input type="tel" id="phone" required maxLength={10} value={formData.phone} onChange={handlePhoneChange} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" placeholder="9876543210" />
+                  {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="checkin" className="text-sm font-medium text-text-secondary">Check-in Date</label>
-                  <input type="date" id="checkin" className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" />
+                  <input type="date" id="checkin" required value={formData.checkin} onChange={handleChange} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="checkout" className="text-sm font-medium text-text-secondary">Check-out Date</label>
-                  <input type="date" id="checkout" className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" />
+                  <input type="date" id="checkout" required value={formData.checkout} onChange={handleChange} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors text-text-primary" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium text-text-secondary">Message / Special Requests</label>
-                <textarea id="message" rows={4} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors resize-none text-text-primary" placeholder="How can we help you?"></textarea>
+                <textarea id="message" rows={4} value={formData.message} onChange={handleChange} className="w-full bg-bg-secondary border border-border rounded-lg px-4 py-3 focus:outline-none focus:border-accent-primary transition-colors resize-none text-text-primary" placeholder="How can we help you?"></textarea>
               </div>
               <button type="submit" className="w-full bg-accent-primary text-surface py-4 rounded-lg font-medium shadow-cta hover-spring transition-transform">
                 Submit Inquiry
