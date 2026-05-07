@@ -54,8 +54,8 @@ export function Layout() {
       <main className="flex-grow">
         <Outlet />
       </main>
-      <Watermark />
       <Footer />
+      <Watermark />
       <FloatingFAB />
     </div>
   );

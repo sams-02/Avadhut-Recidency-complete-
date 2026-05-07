@@ -2,53 +2,69 @@ import { motion } from "motion/react";
 
 export function Watermark() {
   return (
-    <div className="w-full bg-text-primary pt-12 pb-4 flex justify-center items-center overflow-hidden relative">
-      {/* 5-second pulsating background glow */}
+    <div className="w-full bg-bg-primary pt-12 pb-12 flex justify-center items-center overflow-hidden relative border-t border-border/40">
+      {/* Decorative background accents */}
       <motion.div 
-        animate={{ opacity: [0.2, 0.8, 0.2] }}
+        animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.1, 1] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-accent-primary/10 via-transparent to-transparent" 
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-accent-primary/20 via-transparent to-transparent pointer-events-none" 
       />
       
-      {/* 5-second sweeping shine effect */}
-      <motion.div 
-        animate={{ x: ["-150%", "150%"] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-0 bg-gradient-to-r from-transparent via-accent-primary/10 to-transparent w-full" 
-      />
-      
-      <motion.a
-        href="https://www.instagram.com/samarth.b20/"
-        target="_blank"
-        rel="noopener noreferrer"
-        animate={{ y: [0, -3, 0], boxShadow: ["0px 8px 30px rgba(0,0,0,0.3)", "0px 15px 40px rgba(212,175,55,0.15)", "0px 8px 30px rgba(0,0,0,0.3)"] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 rounded-full bg-surface/5 backdrop-blur-md border border-surface/10 hover:border-accent-primary/40 hover:bg-surface/10 transition-all duration-700 relative z-10 group"
-      >
-        <div className="flex flex-col items-end">
-          <span className="text-[9px] uppercase tracking-[0.3em] text-surface/60 font-semibold mb-0.5">
-            Designed & Developed by
-          </span>
-          <span className="font-serif text-2xl font-medium tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#AA7C11]">
-            MR.Samarth
-          </span>
-        </div>
-        
-        <div className="w-[1px] h-10 bg-gradient-to-b from-transparent via-surface/20 to-transparent mx-1 sm:mx-2" />
-        
-        <motion.div 
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="p-1 rounded-full transition-transform duration-700 hover:scale-110 flex items-center justify-center"
+      <div className="relative z-10 flex flex-col items-center w-full px-4">
+        <motion.div
+          animate={{ y: [0, -3, 0], boxShadow: ["0px 10px 30px rgba(194,124,14,0.15)", "0px 20px 40px rgba(194,124,14,0.3)", "0px 10px 30px rgba(194,124,14,0.15)"] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col md:flex-row items-center gap-6 px-6 sm:px-10 py-5 rounded-3xl sm:rounded-full bg-gradient-to-r from-[#D4AF37] via-[#FFF2CD] to-[#D4AF37] transition-all duration-700 shadow-xl group max-w-full"
         >
-          <img 
-            src="/images/Instagram_logo_2016.svg.webp" 
-            alt="Instagram" 
-            className="w-8 h-8 object-contain drop-shadow-md"
-            loading="lazy"
-          />
+          <div className="flex flex-col items-center md:items-end text-center md:text-right">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#5c400c] font-bold mb-1 opacity-80">
+              Engineered & Crafted by
+            </span>
+            <span className="font-serif text-2xl sm:text-3xl font-bold tracking-widest text-[#1C1008] drop-shadow-[0_1px_1px_rgba(255,255,255,0.5)] whitespace-nowrap">
+              MR.Samarth Birajdar
+            </span>
+          </div>
+          
+          <div className="hidden md:block w-[2px] h-14 bg-[#5c400c]/20 mx-2" />
+          <div className="md:hidden w-24 h-[2px] bg-[#5c400c]/20 my-1" />
+          
+          <div className="flex items-center gap-5">
+            {/* Instagram Button */}
+            <motion.a 
+              href="https://www.instagram.com/samarth.b20/"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.15, rotate: 5 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative p-2.5 rounded-full bg-white/40 backdrop-blur-sm border border-white/60 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.8)] transition-all duration-300 flex items-center justify-center group/icon"
+            >
+              <img 
+                src="/images/Instagram_logo_2016.svg.webp" 
+                alt="Instagram" 
+                className="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover/icon:scale-110"
+                loading="lazy"
+              />
+            </motion.a>
+
+            {/* Gmail Button (Real Logo) */}
+            <motion.a 
+              href="mailto:samsmak02@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.15, rotate: -5 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative p-2.5 rounded-full bg-white/40 backdrop-blur-sm border border-white/60 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.8)] transition-all duration-300 flex items-center justify-center group/icon"
+            >
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" 
+                alt="Gmail" 
+                className="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover/icon:scale-110"
+                loading="lazy"
+              />
+            </motion.a>
+          </div>
         </motion.div>
-      </motion.a>
+      </div>
     </div>
   );
 }
