@@ -41,7 +41,7 @@ export function Navbar() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group">
               <span className={`font-serif text-2xl font-bold transition-colors duration-300 ${logoColor} group-hover:opacity-80`}>
-                Avadhut Residency
+                Avadhut Residency Akkalkot
               </span>
             </Link>
 
