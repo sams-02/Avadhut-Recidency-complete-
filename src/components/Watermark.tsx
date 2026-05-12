@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Phone } from "lucide-react";
 
 export function Watermark() {
   return (
@@ -61,6 +62,17 @@ export function Watermark() {
                 className="w-7 h-7 sm:w-8 sm:h-8 object-contain transition-transform duration-300 group-hover/icon:scale-110"
                 loading="lazy"
               />
+            </motion.a>
+
+            {/* Phone Button */}
+            <motion.a 
+              href="tel:8329908607"
+              whileHover={{ scale: 1.15, rotate: 10 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative p-2.5 rounded-full bg-white/40 backdrop-blur-sm border border-white/60 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.8)] transition-all duration-300 flex items-center justify-center group/icon text-green-600 hover:text-green-500"
+              title="Call us: 8329908607"
+            >
+              <Phone className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-300 group-hover/icon:scale-110 p-1" />
             </motion.a>
           </div>
         </motion.div>
