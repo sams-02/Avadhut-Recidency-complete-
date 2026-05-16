@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const faqs = [
   {
@@ -30,6 +31,7 @@ const faqs = [
 ];
 
 export function FAQAccordion() {
+  const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -40,7 +42,7 @@ export function FAQAccordion() {
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
             className="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none"
           >
-            <span className="font-medium text-lg text-text-primary">{faq.question}</span>
+            <span className="font-medium text-lg text-text-primary">{t(faq.question)}</span>
             <ChevronDown 
               className={`w-5 h-5 text-accent-primary transition-transform duration-300 flex-shrink-0 ml-4 ${openIndex === index ? 'rotate-180' : ''}`} 
             />
@@ -54,7 +56,7 @@ export function FAQAccordion() {
                 transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
               >
                 <div className="px-6 pb-5 text-text-secondary leading-relaxed">
-                  {faq.answer}
+                  {t(faq.answer)}
                 </div>
               </motion.div>
             )}

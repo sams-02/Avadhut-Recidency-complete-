@@ -1,8 +1,10 @@
 import { MapPin, Navigation, Car, Train, Plane } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { ImageReveal } from "../components/ImageReveal";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function Location() {
+  const { t } = useLanguage();
   return (
     <div className="bg-bg-primary min-h-screen pt-24">
       {/* Hero */}
@@ -17,9 +19,9 @@ export function Location() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-text-primary/40 to-text-primary/90"></div>
         </div>
         <div className="relative z-10 max-w-3xl mx-auto px-4">
-          <h1 className="text-surface mb-6">Location & Directions</h1>
+          <h1 className="text-surface mb-6">{t("Location & Directions")}</h1>
           <h4 className="text-surface/90 font-medium max-w-2xl mx-auto">
-            Conveniently located near the sacred sites of Akkalkot.
+            {t("Conveniently located near the sacred sites of Akkalkot.")}
           </h4>
         </div>
       </section>
@@ -30,11 +32,11 @@ export function Location() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
             <div className="lg:col-span-1">
               <ScrollReveal className="bg-surface p-8 md:p-10 rounded-xl border border-border shadow-soft">
-                <h3 className="mb-6 text-accent-primary">Avadhut Residency</h3>
+                <h3 className="mb-6 text-accent-primary">{t("Avadhut Residency")}</h3>
                 <address className="not-italic space-y-3 text-text-secondary mb-8 text-lg">
-                  <p>Maindargi Road, Near Shri Swami Samarth Samadhi Math</p>
-                  <p>Akkalkot, Maharashtra 413216</p>
-                  <p className="font-semibold text-text-primary pt-4">Phone: 9418589888, 9418689888</p>
+                  <p>{t("Maindargi Road, Near Shri Swami Samarth Samadhi Math")}</p>
+                  <p>{t("Akkalkot, Maharashtra 413216")}</p>
+                  <p className="font-semibold text-text-primary pt-4">{t("Phone: 9418589888, 9418689888")}</p>
                 </address>
                 <a 
                   href="https://maps.app.goo.gl/eo7qCajCDLGiyqKL7" 
@@ -42,7 +44,7 @@ export function Location() {
                   rel="noopener noreferrer"
                   className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium inline-flex items-center gap-3 hover-spring w-full justify-center text-lg group"
                 >
-                  <Navigation className="w-5 h-5" /> Get Directions
+                  <Navigation className="w-5 h-5" /> {t("Get Directions")}
                   <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
                 </a>
               </ScrollReveal>
@@ -68,33 +70,33 @@ export function Location() {
       {/* How to Reach */}
       <section className="py-24 md:py-32 bg-bg-secondary bg-noise">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center mb-16">How to Reach Us</h2>
+          <h2 className="text-center mb-16">{t("How to Reach Us")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-surface p-10 rounded-xl border border-border text-center transition-colors duration-300 hover:border-accent-primary/30">
               <div className="w-20 h-20 bg-accent-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-primary">
                 <Car className="w-10 h-10" />
               </div>
-              <h4 className="mb-4">By Road</h4>
+              <h4 className="mb-4">{t("By Road")}</h4>
               <p className="text-text-secondary leading-relaxed">
-                Easily accessible via Solapur-Akkalkot route (NH548). Approximately 39 km from Solapur, taking about 50 minutes by car.
+                {t("Easily accessible via Solapur-Akkalkot route (NH548). Approximately 39 km from Solapur, taking about 50 minutes by car.")}
               </p>
             </div>
             <div className="bg-surface p-10 rounded-xl border border-border text-center transition-colors duration-300 hover:border-accent-primary/30">
               <div className="w-20 h-20 bg-accent-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-primary">
                 <Train className="w-10 h-10" />
               </div>
-              <h4 className="mb-4">By Rail</h4>
+              <h4 className="mb-4">{t("By Rail")}</h4>
               <p className="text-text-secondary leading-relaxed">
-                Nearest major station is Solapur Railway Station (~43 km). Prepaid autos and cabs are readily available outside the station.
+                {t("Nearest major station is Solapur Railway Station (~43 km). Prepaid autos and cabs are readily available outside the station.")}
               </p>
             </div>
             <div className="bg-surface p-10 rounded-xl border border-border text-center transition-colors duration-300 hover:border-accent-primary/30">
               <div className="w-20 h-20 bg-accent-primary/10 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-primary">
                 <Plane className="w-10 h-10" />
               </div>
-              <h4 className="mb-4">By Air</h4>
+              <h4 className="mb-4">{t("By Air")}</h4>
               <p className="text-text-secondary leading-relaxed">
-                Solapur Airport is the closest airport (~45 km). Taxis can be hired directly from the airport to Akkalkot.
+                {t("Solapur Airport is the closest airport (~45 km). Taxis can be hired directly from the airport to Akkalkot.")}
               </p>
             </div>
           </div>
@@ -104,21 +106,21 @@ export function Location() {
       {/* Nearby Sacred Sites */}
       <section className="py-24 md:py-32">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center mb-16">Sacred Sites Near Avadhut Residency</h2>
+          <h2 className="text-center mb-16">{t("Sacred Sites Near Avadhut Residency")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-surface p-10 rounded-xl border border-border flex flex-col h-full transition-colors duration-300 hover:border-accent-primary/30">
               <div className="flex items-start gap-5 mb-6">
                 <MapPin className="w-8 h-8 text-accent-primary flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="mb-3">Shri Swami Samarth Samadhi Math</h4>
-                  <span className="inline-block bg-accent-primary/10 text-accent-primary text-sm font-semibold tracking-wide px-4 py-1.5 rounded-full mb-4">~2 km away</span>
+                  <h4 className="mb-3">{t("Shri Swami Samarth Samadhi Math")}</h4>
+                  <span className="inline-block bg-accent-primary/10 text-accent-primary text-sm font-semibold tracking-wide px-4 py-1.5 rounded-full mb-4">{t("~2 km away")}</span>
                 </div>
               </div>
               <p className="text-text-secondary mb-10 flex-grow text-lg leading-relaxed">
-                The primary pilgrimage destination in Akkalkot, where the Shri Swami Samarth Samadhi is located.
+                {t("The primary pilgrimage destination in Akkalkot, where the Shri Swami Samarth Samadhi is located.")}
               </p>
               <a href="https://maps.app.goo.gl/tQxBgyGMu9mGH2Zi7" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
-                View on Maps <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
+                {t("View on Maps")} <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
               </a>
             </div>
             
@@ -126,15 +128,15 @@ export function Location() {
               <div className="flex items-start gap-5 mb-6">
                 <MapPin className="w-8 h-8 text-accent-primary flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="mb-3">Sri Swami Samarth Vatavruksha Mandir</h4>
-                  <span className="inline-block bg-accent-primary/10 text-accent-primary text-sm font-semibold tracking-wide px-4 py-1.5 rounded-full mb-4">~1.1 km away</span>
+                  <h4 className="mb-3">{t("Sri Swami Samarth Vatavruksha Mandir")}</h4>
+                  <span className="inline-block bg-accent-primary/10 text-accent-primary text-sm font-semibold tracking-wide px-4 py-1.5 rounded-full mb-4">{t("~1.1 km away")}</span>
                 </div>
               </div>
               <p className="text-text-secondary mb-10 flex-grow text-lg leading-relaxed">
-                The sacred banyan tree where Swami Samarth used to meditate and bless devotees.
+                {t("The sacred banyan tree where Swami Samarth used to meditate and bless devotees.")}
               </p>
               <a href="https://maps.app.goo.gl/QtZQHPsqJTckUhDF7" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-2 group">
-                View on Maps <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
+                {t("View on Maps")} <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
               </a>
             </div>
           </div>

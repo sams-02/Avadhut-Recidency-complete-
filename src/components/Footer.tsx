@@ -7,8 +7,10 @@ import {
   FileText,
   ShieldCheck,
 } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-text-primary text-bg-primary pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,18 +21,17 @@ export function Footer() {
               to="/"
               className="font-serif text-3xl font-bold text-accent-primary block mb-4"
             >
-              Avadhut Residency
+              {t("Avadhut Residency")}
             </Link>
             <p className="text-bg-secondary opacity-80 leading-relaxed max-w-md">
-              Premium Bhakta Niwas offering comfortable, clean, and peaceful
-              stays for devotees visiting Akkalkot.
+              {t("Premium Bhakta Niwas offering comfortable, clean, and peaceful stays for devotees visiting Akkalkot.")}
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-4 lg:col-span-2">
             <h4 className="text-xl font-serif font-semibold mb-6 text-accent-primary">
-              Quick Links
+              {t("Quick Links")}
             </h4>
             <ul className="space-y-4">
               <li>
@@ -38,7 +39,7 @@ export function Footer() {
                   to="/"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Home
+                  {t("Home")}
                 </Link>
               </li>
               <li>
@@ -46,7 +47,7 @@ export function Footer() {
                   to="/rooms"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Rooms & Tariff
+                  {t("Rooms & Tariff")}
                 </Link>
               </li>
               <li>
@@ -54,7 +55,7 @@ export function Footer() {
                   to="/gallery"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Gallery
+                  {t("Gallery")}
                 </Link>
               </li>
               <li>
@@ -62,7 +63,7 @@ export function Footer() {
                   to="/amenities"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Amenities
+                  {t("Amenities")}
                 </Link>
               </li>
               <li>
@@ -70,7 +71,7 @@ export function Footer() {
                   to="/location"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Location
+                  {t("Location")}
                 </Link>
               </li>
               <li>
@@ -78,7 +79,7 @@ export function Footer() {
                   to="/contact"
                   className="hover:text-accent-primary transition-colors"
                 >
-                  Contact Us
+                  {t("Contact Us")}
                 </Link>
               </li>
             </ul>
@@ -87,16 +88,16 @@ export function Footer() {
           {/* Policies */}
           <div className="md:col-span-4 lg:col-span-3">
             <h4 className="text-xl font-serif font-semibold mb-6 text-accent-primary">
-              Policies
+              {t("Policies")}
             </h4>
             <ul className="space-y-4">
               <li className="flex items-center gap-3 opacity-80">
                 <Clock className="w-4 h-4 text-accent-primary flex-shrink-0" />
-                <span>Check-in: 12:00 PM</span>
+                <span>{t("Check-in: 12:00 PM")}</span>
               </li>
               <li className="flex items-center gap-3 opacity-80">
                 <Clock className="w-4 h-4 text-accent-primary flex-shrink-0" />
-                <span>Check-out: 10:00 AM</span>
+                <span>{t("Check-out: 10:00 AM")}</span>
               </li>
               <li>
                 <Link
@@ -104,7 +105,7 @@ export function Footer() {
                   className="flex items-center gap-3 hover:text-accent-primary transition-colors"
                 >
                   <FileText className="w-4 h-4 text-accent-primary flex-shrink-0" />
-                  <span>House Rules</span>
+                  <span>{t("House Rules")}</span>
                 </Link>
               </li>
               <li>
@@ -113,7 +114,7 @@ export function Footer() {
                   className="flex items-center gap-3 hover:text-accent-primary transition-colors"
                 >
                   <ShieldCheck className="w-4 h-4 text-accent-primary flex-shrink-0" />
-                  <span>Cancellation Policy</span>
+                  <span>{t("Cancellation Policy")}</span>
                 </Link>
               </li>
             </ul>
@@ -122,7 +123,7 @@ export function Footer() {
           {/* Contact */}
           <div className="md:col-span-4 lg:col-span-3">
             <h4 className="text-xl font-serif font-semibold mb-6 text-accent-primary">
-              Contact
+              {t("Contact")}
             </h4>
             <address className="not-italic space-y-5 opacity-80">
               <a
@@ -133,8 +134,7 @@ export function Footer() {
               >
                 <MapPin className="w-5 h-5 text-accent-primary flex-shrink-0 mt-1" />
                 <p className="leading-relaxed">
-                  Maindargi Road, Near Sri Swami Samarth Vatavruksha Mandir,
-                  Akkalkot, Solapur, Maharashtra 413216
+                  {t("Maindargi Road, Near Sri Swami Samarth Vatavruksha Mandir, Akkalkot, Solapur, Maharashtra 413216")}
                 </p>
               </a>
               <a
@@ -159,21 +159,20 @@ export function Footer() {
 
         <div className="border-t border-text-secondary/30 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-60">
           <p>
-            &copy; {new Date().getFullYear()} Avadhut Residency & Bhakta Niwas.
-            All rights reserved.
+            &copy; {new Date().getFullYear()} {t("Avadhut Residency & Bhakta Niwas. All rights reserved.")}
           </p>
           <div className="flex gap-6">
             <Link
               to="#"
               className="hover:text-accent-primary transition-colors"
             >
-              Privacy Policy
+              {t("Privacy Policy")}
             </Link>
             <Link
               to="#"
               className="hover:text-accent-primary transition-colors"
             >
-              Terms & Conditions
+              {t("Terms & Conditions")}
             </Link>
           </div>
         </div>

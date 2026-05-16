@@ -9,8 +9,10 @@ import {
   Droplets,
 } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function Amenities() {
+  const { t } = useLanguage();
   const amenities = [
     {
       icon: <Zap className="w-8 h-8" />,
@@ -58,10 +60,9 @@ export function Amenities() {
     <div className="bg-bg-primary min-h-screen pt-32 pb-20">
       <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="mb-4">Amenities & Facilities</h1>
+          <h1 className="mb-4">{t("Amenities & Facilities")}</h1>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            We provide all the essential comforts to ensure your pilgrimage stay
-            is peaceful and hassle-free.
+            {t("We provide all the essential comforts to ensure your pilgrimage stay is peaceful and hassle-free.")}
           </p>
         </div>
 
@@ -74,8 +75,8 @@ export function Amenities() {
               <div className="w-16 h-16 bg-accent-primary/10 rounded-full flex items-center justify-center mb-6 text-accent-primary">
                 {item.icon}
               </div>
-              <h4 className="mb-3">{item.title}</h4>
-              <p className="text-text-secondary">{item.desc}</p>
+              <h4 className="mb-3">{t(item.title)}</h4>
+              <p className="text-text-secondary">{t(item.desc)}</p>
             </div>
           ))}
         </div>

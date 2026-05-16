@@ -14,8 +14,10 @@ import {
 import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { ImageReveal } from "../components/ImageReveal";
+import { ImageSlider } from "../components/ImageSlider";
 import { FAQAccordion } from "../components/FAQAccordion";
 import { TestimonialCarousel } from "../components/TestimonialCarousel";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const reviews = [
   {
@@ -44,31 +46,39 @@ const reviews = [
 const roomPreviews = [
   {
     name: "AC Room",
-    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg",
+    images: ["https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg"],
     description:
       "Perfect for couples or small families. Attached bathroom, clean linens.",
   },
   {
     name: "Non-AC Room",
-    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg",
+    images: ["https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg"],
     description:
       "Budget-friendly comfort with excellent ventilation and all basic amenities.",
   },
   {
     name: "1 BHK AC Flat",
-    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg",
+    images: [
+      "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791093/IMG_0441_odfwsl.jpg",
+      "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1778932326/IMG_0465_tmzdug.jpg",
+      "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg"
+    ],
     description:
       "Premium spacious setup with air conditioning for larger families or groups traveling together.",
   },
   {
     name: "1 BHK Non-AC Flat",
-    image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg",
+    images: [
+      "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791317/IMG_0511_gwh137.jpg",
+      "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg"
+    ],
     description:
       "Spacious setup for larger families or groups traveling together.",
   },
 ];
 
 export function Home() {
+  const { t } = useLanguage();
   return (
     <div className="bg-bg-primary">
       {/* SECTION 1: HERO */}
@@ -91,18 +101,18 @@ export function Home() {
             className="max-w-3xl flex flex-col gap-6 md:gap-8 text-center md:text-left items-center md:items-start"
           >
             <h6 className="text-accent-primary tracking-[0.15em] uppercase text-xs sm:text-sm font-bold">
-              Akkalkot · Swami Samarth Devotee Stay
+              {t("Akkalkot · Swami Samarth Devotee Stay")}
             </h6>
             <h1 className="text-surface text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              Avadhut Residency Bhakta Niwas
+              {t("Avadhut Residency Bhakta Niwas")}
             </h1>
             <h4 className="text-surface/90 font-medium text-lg md:text-xl lg:text-2xl max-w-2xl">
-              Comfortable, clean, and peaceful — 1km from Swami Samarth Mandir
+              {t("Comfortable, clean, and peaceful — 1km from Swami Samarth Mandir")}
             </h4>
             <div className="inline-flex items-center gap-3 bg-surface/10 backdrop-blur-md px-5 py-2.5 rounded-full border border-surface/20">
               <Star className="w-5 h-5 text-accent-primary fill-accent-primary" />
               <span className="text-surface font-medium tracking-wide">
-                4.4 / 5 · 10,000+ Devotees Stayed
+                {t("4.4 / 5 · 10,000+ Devotees Stayed")}
               </span>
             </div>
 
@@ -120,7 +130,7 @@ export function Home() {
                 href="tel:9418589888"
                 className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium shadow-cta hover-spring inline-flex justify-center items-center gap-3 group"
               >
-                Book Your Stay{" "}
+                {t("Book Your Stay")}{" "}
                 <span className="text-xl inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1.5">
                   →
                 </span>
@@ -129,7 +139,7 @@ export function Home() {
                 to="/rooms"
                 className="bg-transparent border border-surface/50 text-surface px-8 py-4 rounded-lg font-medium hover:bg-surface/10 transition-colors duration-300 inline-flex justify-center items-center"
               >
-                View Rooms
+                {t("View Rooms")}
               </Link>
             </motion.div>
           </motion.div>
@@ -143,25 +153,25 @@ export function Home() {
             <div className="flex items-center justify-center md:justify-start gap-4">
               <Zap className="w-5 h-5 text-accent-primary flex-shrink-0" />
               <span className="font-medium text-sm md:text-base tracking-wide">
-                Power Backup
+                {t("Power Backup")}
               </span>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-4">
               <Car className="w-5 h-5 text-accent-primary flex-shrink-0" />
               <span className="font-medium text-sm md:text-base tracking-wide">
-                Free Parking
+                {t("Free Parking")}
               </span>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-4">
               <ArrowUpCircle className="w-5 h-5 text-accent-primary flex-shrink-0" />
               <span className="font-medium text-sm md:text-base tracking-wide">
-                Elevator
+                {t("Elevator")}
               </span>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-4">
               <Clock className="w-5 h-5 text-accent-primary flex-shrink-0" />
               <span className="font-medium text-sm md:text-base tracking-wide">
-                24-Hour Staff
+                {t("24-Hour Staff")}
               </span>
             </div>
           </div>
@@ -172,7 +182,7 @@ export function Home() {
       <section className="py-24 md:py-32 bg-bg-secondary bg-noise">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="text-text-primary">Choose Your Stay</h2>
+            <h2 className="text-text-primary">{t("Choose Your Stay")}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -181,24 +191,25 @@ export function Home() {
                 key={room.name}
                 className="bg-surface rounded-xl overflow-hidden border border-border transition-colors duration-500 hover:border-accent-primary/40 group flex flex-col"
               >
-                <ImageReveal className="h-72">
-                  <img
-                    src={room.image}
-                    alt={room.name}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+                <ImageReveal className="h-80 sm:h-96">
+                  <ImageSlider 
+                    images={room.images} 
+                    interval={4000}
+                    className="w-full h-full"
+                    imageClassName="transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                   />
                 </ImageReveal>
                 <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="mb-3">{room.name}</h3>
+                  <h3 className="mb-3">{t(room.name)}</h3>
                   <p className="text-text-secondary mb-8 flex-grow leading-relaxed">
-                    {room.description}
+                    {t(room.description)}
                   </p>
                   <div className="flex justify-end items-center pt-6 border-t border-border/50">
                     <Link
                       to="/rooms"
                       className="text-accent-primary font-medium hover:text-cta-hover transition-colors inline-flex items-center gap-1 group/link"
                     >
-                      View Details{" "}
+                      {t("View Details")}{" "}
                       <span className="inline-block transition-transform duration-300 group-hover/link:translate-x-1">
                         →
                       </span>
@@ -216,7 +227,7 @@ export function Home() {
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="mb-10">Steps Away from Divine Darshan</h2>
+              <h2 className="mb-10">{t("Steps Away from Divine Darshan")}</h2>
               <div className="space-y-8">
                 <div className="flex items-start gap-5">
                   <div className="bg-accent-primary/10 p-4 rounded-full text-accent-primary">
@@ -224,9 +235,9 @@ export function Home() {
                   </div>
                   <div className="pt-1">
                     <h5 className="font-semibold mb-1">
-                      Shri Swami Samarth Samadhi Math
+                      {t("Shri Swami Samarth Samadhi Math")}
                     </h5>
-                    <p className="text-text-secondary">~2 km away</p>
+                    <p className="text-text-secondary">{t("~2 km away")}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
@@ -235,9 +246,9 @@ export function Home() {
                   </div>
                   <div className="pt-1">
                     <h5 className="font-semibold mb-1">
-                      Sri Swami Samarth Vatavruksha Mandir
+                      {t("Sri Swami Samarth Vatavruksha Mandir")}
                     </h5>
-                    <p className="text-text-secondary">~1.1 km away</p>
+                    <p className="text-text-secondary">{t("~1.1 km away")}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
@@ -246,9 +257,9 @@ export function Home() {
                   </div>
                   <div className="pt-1">
                     <h5 className="font-semibold mb-1">
-                      Solapur Railway Station
+                      {t("Solapur Railway Station")}
                     </h5>
-                    <p className="text-text-secondary">~43 km away</p>
+                    <p className="text-text-secondary">{t("~43 km away")}</p>
                   </div>
                 </div>
               </div>
@@ -272,11 +283,11 @@ export function Home() {
       <section className="py-24 md:py-32 bg-bg-secondary bg-noise border-y border-border/50 overflow-hidden">
         <ScrollReveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="mb-6">What Devotees Say</h2>
+            <h2 className="mb-6">{t("What Devotees Say")}</h2>
             <div className="inline-flex items-center gap-3 bg-surface px-6 py-3 rounded-full border border-border">
               <Star className="w-5 h-5 text-accent-primary fill-accent-primary" />
               <span className="font-medium tracking-wide">
-                4.4 / 5 on Google · 200+ Reviews
+                {t("4.4 / 5 on Google · 200+ Reviews")}
               </span>
             </div>
           </div>
@@ -291,9 +302,9 @@ export function Home() {
       <section className="py-24 md:py-32 bg-bg-primary">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="mb-4">Frequently Asked Questions</h2>
+            <h2 className="mb-4">{t("Frequently Asked Questions")}</h2>
             <p className="text-text-secondary text-lg">
-              Everything you need to know about your stay.
+              {t("Everything you need to know about your stay.")}
             </p>
           </div>
           <FAQAccordion />
@@ -303,16 +314,16 @@ export function Home() {
       {/* SECTION 7: BOOKING CTA BAND */}
       <section className="py-24 md:py-32 bg-text-primary text-center">
         <ScrollReveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-bg-primary mb-8">Ready to Begin Your Yatra?</h2>
+          <h2 className="text-bg-primary mb-8">{t("Ready to Begin Your Yatra?")}</h2>
           <p className="text-bg-secondary opacity-90 text-xl mb-12 font-light">
-            Call us or book online — 24-hour availability, simple and fast.
+            {t("Call us or book online — 24-hour availability, simple and fast.")}
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <a
               href="tel:9418589888"
               className="bg-accent-primary text-surface px-10 py-5 rounded-lg font-medium shadow-cta hover-spring flex items-center justify-center gap-3 text-lg group"
             >
-              <Phone className="w-5 h-5" /> Call: 9418589888
+              <Phone className="w-5 h-5" /> {t("Call: 9418589888")}
             </a>
             <a
               href="https://wa.me/919418589888"
@@ -320,7 +331,7 @@ export function Home() {
               rel="noopener noreferrer"
               className="bg-surface border border-border text-text-primary px-10 py-5 rounded-lg font-medium hover:border-[#25D366] hover:text-[#25D366] transition-colors duration-300 flex items-center justify-center gap-3 text-lg"
             >
-              <WhatsAppIcon className="w-5 h-5" /> WhatsApp Us
+              <WhatsAppIcon className="w-5 h-5" /> {t("WhatsApp Us")}
             </a>
           </div>
         </ScrollReveal>

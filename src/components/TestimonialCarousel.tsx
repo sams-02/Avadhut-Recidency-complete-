@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Star, Quote } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface Review {
   name: string;
@@ -10,6 +11,7 @@ interface Review {
 }
 
 export function TestimonialCarousel({ reviews }: { reviews: Review[] }) {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function TestimonialCarousel({ reviews }: { reviews: Review[] }) {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
             </svg>
             <span className="text-xs font-medium text-text-secondary tracking-wide uppercase">
-              Google Review
+              {t("Google Review")}
             </span>
           </div>
 
@@ -50,7 +52,7 @@ export function TestimonialCarousel({ reviews }: { reviews: Review[] }) {
             </div>
             <div>
               <h6 className="font-bold text-base mb-1">
-                {reviews[currentIndex].name}
+                {t(reviews[currentIndex].name)}
               </h6>
               <div className="flex text-accent-primary">
                 {[...Array(reviews[currentIndex].rating)].map((_, j) => (
@@ -64,7 +66,7 @@ export function TestimonialCarousel({ reviews }: { reviews: Review[] }) {
           <div className="relative flex-grow overflow-y-auto pr-2 custom-scrollbar">
             <Quote className="w-8 h-8 text-accent-primary/15 absolute -top-1 -left-1" />
             <p className="text-text-secondary italic leading-relaxed pl-6 text-lg">
-              "{reviews[currentIndex].review}"
+              "{t(reviews[currentIndex].review)}"
             </p>
           </div>
         </motion.div>

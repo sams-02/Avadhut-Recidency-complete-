@@ -3,6 +3,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { Watermark } from "./Watermark";
 import { FloatingFAB } from "./FloatingFAB";
+import { LanguagePopup } from "./LanguagePopup";
 import { useEffect, useState } from "react";
 import Lenis from "@studio-freight/lenis";
 
@@ -57,6 +58,7 @@ export function Layout() {
       <Footer />
       <Watermark />
       <FloatingFAB />
+      <LanguagePopup />
     </div>
   );
 }

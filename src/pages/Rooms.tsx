@@ -8,14 +8,17 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "../components/icons/WhatsAppIcon";
 import { ImageReveal } from "../components/ImageReveal";
+import { ImageSlider } from "../components/ImageSlider";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function Rooms() {
+  const { t } = useLanguage();
   const rooms = [
     {
       id: 1,
       name: "AC Room",
-      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg",
+      images: ["https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791272/IMG_0518_ppdbyo.jpg"],
       features: [
         "Max Occupancy: 3 Adults",
         "Air Conditioning",
@@ -30,7 +33,7 @@ export function Rooms() {
     {
       id: 2,
       name: "Non-AC Room",
-      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg",
+      images: ["https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791426/IMG_0529_ntumhr.jpg"],
       features: [
         "Max Occupancy: 3 Adults",
         "Attached Bathroom",
@@ -44,7 +47,11 @@ export function Rooms() {
     {
       id: 3,
       name: "1 BHK AC Flat",
-      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg",
+      images: [
+        "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791093/IMG_0441_odfwsl.jpg",
+        "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1778932326/IMG_0465_tmzdug.jpg",
+        "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791218/IMG_0517_pgnjyl.jpg"
+      ],
       features: [
         "Max Occupancy: 7 Adults",
         "Air Conditioning",
@@ -61,7 +68,10 @@ export function Rooms() {
     {
       id: 4,
       name: "1 BHK Non-AC Flat",
-      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg",
+      images: [
+        "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791317/IMG_0511_gwh137.jpg",
+        "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791196/IMG_0505_u63hfr.jpg"
+      ],
       features: [
         "Max Occupancy: 7 Adults",
         "Spacious Living Area",
@@ -77,7 +87,7 @@ export function Rooms() {
     {
       id: 5,
       name: "Hall",
-      image: "https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791409/IMG_0523_iovmca.jpg",
+      images: ["https://res.cloudinary.com/deagaoa3v/image/upload/q_auto/f_auto/v1777791409/IMG_0523_iovmca.jpg"],
       features: [
         "Max Occupancy: 25 Adults",
         "Spacious Living Area",
@@ -105,9 +115,9 @@ export function Rooms() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-text-primary/40 to-text-primary/90"></div>
         </div>
         <div className="relative z-10 max-w-3xl mx-auto px-4">
-          <h1 className="text-surface mb-6">Rooms & Tariff</h1>
+          <h1 className="text-surface mb-6">{t("Rooms & Tariff")}</h1>
           <h4 className="text-surface/90 font-medium max-w-2xl mx-auto">
-            Clean, comfortable, and fairly priced for every kind of traveler.
+            {t("Clean, comfortable, and fairly priced for every kind of traveler.")}
           </h4>
         </div>
       </section>
@@ -116,11 +126,10 @@ export function Rooms() {
       <section className="py-16 bg-bg-secondary border-b border-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h4 className="text-accent-primary mb-4">
-            Honest Pricing. No Hidden Charges.
+            {t("Honest Pricing. No Hidden Charges.")}
           </h4>
           <p className="text-text-secondary text-lg">
-            All prices include daily housekeeping, power backup, and parking.
-            Payment accepted via UPI or cash.
+            {t("All prices include daily housekeeping, power backup, and parking. Payment accepted via UPI or cash.")}
           </p>
         </div>
       </section>
@@ -134,11 +143,12 @@ export function Rooms() {
                 className={`flex flex-col ${index % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-16 items-center group/room`}
               >
                 <div className="w-full lg:w-1/2 relative">
-                  <ImageReveal className="rounded-2xl border border-border">
-                    <img
-                      src={room.image}
-                      alt={room.name}
-                      className="w-full h-[450px] object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/room:scale-105"
+                  <ImageReveal className="rounded-2xl border border-border overflow-hidden relative">
+                    <ImageSlider 
+                      images={room.images} 
+                      interval={4000}
+                      className="w-full h-[450px]"
+                      imageClassName="transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/room:scale-105"
                     />
                   </ImageReveal>
                   {room.badge && (
@@ -149,9 +159,9 @@ export function Rooms() {
                   )}
                 </div>
                 <div className="w-full lg:w-1/2 space-y-8">
-                  <h2 className="text-5xl">{room.name}</h2>
+                  <h2 className="text-5xl">{t(room.name)}</h2>
                   <p className="text-text-secondary text-lg leading-relaxed">
-                    {room.description}
+                    {t(room.description)}
                   </p>
 
                   <div className="bg-surface p-8 rounded-xl border border-border">
@@ -162,7 +172,7 @@ export function Rooms() {
                           className="flex items-center gap-4 text-text-primary"
                         >
                           <CheckCircle2 className="w-5 h-5 text-accent-primary flex-shrink-0" />
-                          <span className="text-lg">{feature}</span>
+                          <span className="text-lg">{t(feature)}</span>
                         </li>
                       ))}
                     </ul>
@@ -172,7 +182,7 @@ export function Rooms() {
                           href="tel:9418589888"
                           className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium hover-spring flex items-center gap-2 group/btn"
                         >
-                          <Phone className="w-4 h-4" /> Call
+                          <Phone className="w-4 h-4" /> {t("Call")}
                         </a>
                         <a
                           href="https://wa.me/919418589888"
@@ -180,7 +190,7 @@ export function Rooms() {
                           rel="noopener noreferrer"
                           className="bg-surface border border-border text-text-primary px-8 py-4 rounded-lg font-medium hover:border-[#25D366] hover:text-[#25D366] transition-colors duration-300 flex items-center gap-2"
                         >
-                          <WhatsAppIcon className="w-4 h-4" /> WhatsApp
+                          <WhatsAppIcon className="w-4 h-4" /> {t("WhatsApp")}
                         </a>
                       </div>
                     </div>
@@ -196,10 +206,9 @@ export function Rooms() {
       <section className="py-24 bg-bg-secondary border-t border-border">
         <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="mb-4">House Rules & Policies</h2>
+            <h2 className="mb-4">{t("House Rules & Policies")}</h2>
             <p className="text-text-secondary text-lg">
-              Please review our guidelines to ensure a peaceful stay for all
-              devotees.
+              {t("Please review our guidelines to ensure a peaceful stay for all devotees.")}
             </p>
           </div>
 
@@ -209,25 +218,25 @@ export function Rooms() {
                 <div className="bg-accent-primary/10 p-3 rounded-full text-accent-primary">
                   <Clock className="w-6 h-6" />
                 </div>
-                <h4 className="text-xl font-semibold">Timings</h4>
+                <h4 className="text-xl font-semibold">{t("Timings")}</h4>
               </div>
               <ul className="space-y-4 text-text-secondary">
                 <li className="flex justify-between border-b border-border/50 pb-2">
-                  <span>Check-in Time</span>
+                  <span>{t("Check-in Time")}</span>
                   <span className="font-medium text-text-primary">
                     12:00 PM
                   </span>
                 </li>
                 <li className="flex justify-between border-b border-border/50 pb-2">
-                  <span>Check-out Time</span>
+                  <span>{t("Check-out Time")}</span>
                   <span className="font-medium text-text-primary">
                     10:00 AM
                   </span>
                 </li>
                 <li className="flex justify-between pb-2">
-                  <span>Reception Hours</span>
+                  <span>{t("Reception Hours")}</span>
                   <span className="font-medium text-text-primary">
-                    24 Hours
+                    {t("24 Hours")}
                   </span>
                 </li>
               </ul>
@@ -238,43 +247,37 @@ export function Rooms() {
                 <div className="bg-accent-primary/10 p-3 rounded-full text-accent-primary">
                   <ShieldAlert className="w-6 h-6" />
                 </div>
-                <h4 className="text-xl font-semibold">Important Rules</h4>
+                <h4 className="text-xl font-semibold">{t("Important Rules")}</h4>
               </div>
               <ul className="space-y-4 text-text-secondary">
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Strictly Vegetarian:</strong> Consumption of
-                    non-vegetarian food is prohibited on the premises.
+                    <strong>{t("Strictly Vegetarian: ")}</strong> {t("Consumption of non-vegetarian food is prohibited on the premises.")}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>No Alcohol/Smoking:</strong> Alcohol and smoking are
-                    strictly prohibited.
+                    <strong>{t("No Alcohol/Smoking: ")}</strong> {t("Alcohol and smoking are strictly prohibited.")}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Valid ID Required:</strong> Government-approved ID
-                    (Aadhar/Voter ID/Passport) is mandatory for all guests at
-                    check-in.
+                    <strong>{t("Valid ID Required: ")}</strong> {t("Government-approved ID (Aadhar/Voter ID/Passport) is mandatory for all guests at check-in.")}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Couples Policy:</strong> No unmarried couples
-                    allowed.
+                    <strong>{t("Couples Policy: ")}</strong> {t("No unmarried couples allowed.")}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-accent-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Cancellation Policy:</strong> Cancellations made 24
-                    hours before check-in are fully refundable.
+                    <strong>{t("Cancellation Policy: ")}</strong> {t("Cancellations made 24 hours before check-in are fully refundable.")}
                   </span>
                 </li>
               </ul>
