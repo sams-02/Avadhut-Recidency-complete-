@@ -199,9 +199,7 @@ export const translations: Record<string, Record<string, string>> = {
   "The primary pilgrimage destination in Akkalkot, where the Shri Swami Samarth Samadhi is located.": { en: "The primary pilgrimage destination in Akkalkot, where the Shri Swami Samarth Samadhi is located.", mr: "अक्कलकोटमधील प्रमुख तीर्थक्षेत्र, जिथे श्री स्वामी समर्थांची समाधी आहे." },
   "The sacred banyan tree where Swami Samarth used to meditate and bless devotees.": { en: "The sacred banyan tree where Swami Samarth used to meditate and bless devotees.", mr: "पवित्र वटवृक्ष, जिथे स्वामी समर्थ ध्यान करायचे आणि भाविकांना आशीर्वाद द्यायचे." },
 
-  // Address & Phone (Location Sidebar)
-  "Maindargi Road, Near Shri Swami Samarth Samadhi Math": { en: "Maindargi Road, Near Shri Swami Samarth Samadhi Math", mr: "मळणुर रोड (मैनदर्गी रोड), श्री स्वामी समर्थ समाधी मठाजवळ" },
-  "Akkalkot, Maharashtra 413216": { en: "Akkalkot, Maharashtra 413216", mr: "अक्कलकोट, महाराष्ट्र ४१३२१६" },
+  // Phone (Location Sidebar)
   "Phone: 9418589888, 9418689888": { en: "Phone: 9418589888, 9418689888", mr: "फोन: ९४१८५८९८८८, ९४१८६८९८८८" },
 
   // Testimonial Names
@@ -209,8 +207,4 @@ export const translations: Record<string, Record<string, string>> = {
   "Swapnaj Tolnure": { en: "Swapnaj Tolnure", mr: "स्वप्नज टोळणुरे" },
   "Sagarika Raul": { en: "Sagarika Raul", mr: "सागरिका राऊळ" },
 
-  // Gallery
-  "Gallery": { en: "Gallery", mr: "गॅलरी" },
-  "Take a look at our property, rooms, and the peaceful atmosphere awaiting you.": { en: "Take a look at our property, rooms, and the peaceful atmosphere awaiting you.", mr: "आमची प्रॉपर्टी, रूम्स आणि तुमची वाट पाहत असलेल्या शांत वातावरणावर एक नजर टाका." },
-  " photos · Rooms, Facilities, and Surroundings": { en: " photos · Rooms, Facilities, and Surroundings", mr: " फोटो · रूम्स, सुविधा आणि परिसर" }
 };
