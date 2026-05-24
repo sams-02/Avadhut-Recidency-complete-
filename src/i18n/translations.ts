@@ -202,6 +202,12 @@ export const translations: Record<string, Record<string, string>> = {
   // Phone (Location Sidebar)
   "Phone: 9418589888, 9418689888": { en: "Phone: 9418589888, 9418689888", mr: "फोन: ९४१८५८९८८८, ९४१८६८९८८८" },
 
+  // Interactive Map Section
+  "Find Us": { en: "Find Us", mr: "आम्हाला शोधा" },
+  "Our Location": { en: "Our Location", mr: "आमचे ठिकाण" },
+  "Maindargi Road, Near Sri Swami Samarth Vatavruksha Mandir": { en: "Maindargi Road, Near Sri Swami Samarth Vatavruksha Mandir", mr: "मैंदर्गी रोड, श्री स्वामी समर्थ वटवृक्ष मंदिराजवळ" },
+  "Akkalkot, Solapur, Maharashtra 413216": { en: "Akkalkot, Solapur, Maharashtra 413216", mr: "अक्कलकोट, सोलापूर, महाराष्ट्र ४१३२१६" },
+
   // Testimonial Names
   "Dinesh Parab": { en: "Dinesh Parab", mr: "दिनेश परब" },
   "Swapnaj Tolnure": { en: "Swapnaj Tolnure", mr: "स्वप्नज टोळणुरे" },

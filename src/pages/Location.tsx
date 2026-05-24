@@ -2,6 +2,7 @@ import { MapPin, Navigation, Car, Train, Plane } from "lucide-react";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { ImageReveal } from "../components/ImageReveal";
 import { useLanguage } from "../i18n/LanguageContext";
+import { InteractiveMap } from "../components/InteractiveMap";
 
 export function Location() {
   const { t } = useLanguage();
@@ -27,45 +28,7 @@ export function Location() {
       </section>
 
       {/* Map Section */}
-      <section className="py-24 bg-bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-            <div className="lg:col-span-1">
-              <ScrollReveal className="bg-surface p-8 md:p-10 rounded-xl border border-border shadow-soft">
-                <h3 className="mb-6 text-accent-primary">{t("Avadhut Residency")}</h3>
-                <address className="not-italic space-y-3 text-text-secondary mb-8 text-lg">
-                  <p>{t("Maindargi Road, Near Shri Swami Samarth Samadhi Math")}</p>
-                  <p>{t("Akkalkot, Maharashtra 413216")}</p>
-                  <p className="font-semibold text-text-primary pt-4">{t("Phone: 9418589888, 9418689888")}</p>
-                </address>
-                <a 
-                  href="https://maps.app.goo.gl/eo7qCajCDLGiyqKL7" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-accent-primary text-surface px-8 py-4 rounded-lg font-medium inline-flex items-center gap-3 hover-spring w-full justify-center text-lg group"
-                >
-                  <Navigation className="w-5 h-5" /> {t("Get Directions")}
-                  <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">→</span>
-                </a>
-              </ScrollReveal>
-            </div>
-            <div className="lg:col-span-2 h-[500px]">
-              <ImageReveal className="w-full h-full rounded-2xl overflow-hidden border border-border shadow-soft">
-                <iframe 
-                  src="https://maps.google.com/maps?q=Avadhut+Residency,+Maindargi+Road,+Akkalkot&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                  width="100%" 
-                  height="100%" 
-                  style={{ border: 0 }} 
-                  allowFullScreen={false} 
-                  loading="lazy"
-                  title="Avadhut Residency Location"
-                  className="w-full h-full"
-                ></iframe>
-              </ImageReveal>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InteractiveMap />
 
       {/* How to Reach */}
       <section className="py-24 md:py-32 bg-bg-secondary bg-noise">
