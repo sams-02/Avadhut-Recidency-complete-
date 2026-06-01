@@ -49,6 +49,20 @@ export function Layout() {
     }
   }, [pathname, lenisInstance]);
 
+  useEffect(() => {
+    const baseUrl = 'https://www.avadhutresidencyakkalkot.com';
+    const cleanPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
+    const canonicalUrl = `${baseUrl}${cleanPath}`;
+
+    let link: HTMLLinkElement | null = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = canonicalUrl;
+  }, [pathname]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
